@@ -27,13 +27,74 @@ class RecipeExplorerApp extends StatelessWidget {
       title: 'Food Explorer',
 
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        scaffoldBackgroundColor: const Color(0xFFFFFBF6),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFFFFBF6),
-          centerTitle: false,
-        ),
         useMaterial3: true,
+        brightness: Brightness.dark,
+
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF8B5E45),
+          brightness: Brightness.dark,
+          surface: const Color(0xFF24201C),
+        ),
+
+        scaffoldBackgroundColor: const Color(0xFF171412),
+
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF171412),
+          foregroundColor: Color(0xFFF7EFE7),
+          centerTitle: false,
+          elevation: 0,
+          titleTextStyle: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFF7EFE7),
+          ),
+        ),
+
+        cardTheme: CardThemeData(
+          color: const Color(0xFF24201C),
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: const Color(0xFF24201C),
+          indicatorColor: const Color(0xFF59402F),
+          elevation: 3,
+          labelTextStyle: WidgetStateProperty.all(
+            const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF8B5E45),
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: const Color(0xFF302720),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+
+        iconTheme: const IconThemeData(color: Color(0xFFC49A75)),
+
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(color: Color(0xFFF7EFE7)),
+          bodyMedium: TextStyle(color: Color(0xFFE9D5C4)),
+          titleLarge: TextStyle(
+            color: Color(0xFFF7EFE7),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
 
       home: const MainNavigation(),
