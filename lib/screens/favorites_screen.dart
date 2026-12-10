@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
@@ -18,13 +17,10 @@ class FavoritesScreen extends StatefulWidget {
   });
 
   @override
-  State<FavoritesScreen> createState() =>
-      _FavoritesScreenState();
+  State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState
-    extends State<FavoritesScreen> {
-
+class _FavoritesScreenState extends State<FavoritesScreen> {
   late Future<List<Meal>> mealsFuture;
 
   @override
@@ -34,9 +30,9 @@ class _FavoritesScreenState
   }
 
   Future<List<Meal>> getFavoriteMeals() async {
-    List<Meal> meals = [];
+    final List<Meal> meals = [];
 
-    for (String id in widget.favoriteIds) {
+    for (final id in widget.favoriteIds) {
       final meal = await widget.api.fetchMealDetails(id);
 
       if (meal != null) {
@@ -58,91 +54,104 @@ class _FavoritesScreenState
   }
 
   @override
-  void didUpdateWidget(
-      covariant FavoritesScreen oldWidget) {
+  void didUpdateWidget(covariant FavoritesScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    if (oldWidget.favoriteIds.length !=
-            widget.favoriteIds.length ||
-        !oldWidget.favoriteIds.containsAll(
-            widget.favoriteIds)) {
+    if (oldWidget.favoriteIds.length != widget.favoriteIds.length ||
+        !oldWidget.favoriteIds.containsAll(widget.favoriteIds)) {
       loadFavorites();
     }
+  }
+
+  Widget emptyFavorites() {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: Colors.red.withOpacity(0.08),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.favorite_border,
+              size: 55,
+              color: Colors.redAccent,
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'No favorite recipes yet!',
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Save your favorite meals here.',
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget errorMessage() {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.cloud_off_outlined, size: 50, color: Colors.grey),
+          const SizedBox(height: 12),
+          const Text(
+            'Unable to load favorites.',
+            style: TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 14),
+          ElevatedButton.icon(
+            onPressed: retry,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Try Again'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.favoriteIds.isEmpty) {
-      return const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.favorite_border,
-              size: 65,
-              color: Colors.grey,
-            ),
-            SizedBox(height: 12),
-            Text(
-              'No favorite recipes yet!',
-              style: TextStyle(fontSize: 17),
-            ),
-            SizedBox(height: 5),
-            Text('Save your favorite meals here.'),
-          ],
-        ),
-      );
+      return emptyFavorites();
     }
 
     return FutureBuilder<List<Meal>>(
       future: mealsFuture,
       builder: (context, snapshot) {
-
-        if (snapshot.connectionState ==
-            ConnectionState.waiting) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
         }
 
         if (snapshot.hasError) {
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Unable to load favorites.',
-                ),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: retry,
-                  child: const Text('Try Again'),
-                ),
-              ],
-            ),
-          );
+          return errorMessage();
         }
 
         final meals = snapshot.data ?? [];
 
         if (meals.isEmpty) {
           return const Center(
-            child: Text('No favorite recipes found.'),
+            child: Text(
+              'No favorite recipes found.',
+              style: TextStyle(fontSize: 16),
+            ),
           );
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
           itemCount: meals.length,
           itemBuilder: (context, index) {
             final meal = meals[index];
 
-            return MealCard(
-              meal: meal,
-              onTap: () {
-                widget.onMealTap(meal);
-              },
-            );
+            return MealCard(meal: meal, onTap: () => widget.onMealTap(meal));
           },
         );
       },
