@@ -29,6 +29,22 @@ The application is designed around recipe management and browsing.
 
 *Only describe features that are implemented in your current application.*
 
+
+## App Screenshots
+
+### 1. Home Screen
+![Home Screen](screenshots/home.png)
+
+### 2. Search Screen
+![Search Screen](screenshots/search.png)
+
+### 3. Favorites Screen
+![Favorites Screen](screenshots/favourite.png)
+
+### 4. Meal Details Screen
+![Meal Details Screen](screenshots/meal_detail.png)
+
+
 ## 4. Technologies Used
 
 | Technology | Description |
