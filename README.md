@@ -1,4 +1,6 @@
 # 🍽️ Recipe App – App Programming Project
+Name : Ghalan Salama 
+Student ID : 2024591002
 
 ## 1. Project Overview
 
